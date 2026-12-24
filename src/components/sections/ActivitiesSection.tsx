@@ -10,7 +10,7 @@ export async function ActivitiesSection() {
       id={activities.id}
       heading={activities.heading}
       icon="/assets/pixel/icons/activities.svg"
-      lead="登壇・コミュニティ運営・受賞/実績。新しい順に並んでいます。"
+      lead="GoやPlatform Engineering、クラウドネイティブをテーマにしたカンファレンス登壇、SRE NEXTなどの技術コミュニティの運営、受賞や資格といった実績を新しい順にまとめています。ボタンで種類ごとに絞り込めます。リンクのあるカードからは、イベントのページや登壇スライドも見られます。"
     >
       <ActivitiesOutputGrid groups={activities.groups} />
     </SectionShell>
