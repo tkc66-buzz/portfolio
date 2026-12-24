@@ -83,7 +83,7 @@ When a change affects dependencies or workflows, remember to update README / doc
 ## Customizing next steps
 
 - Update the copy/data in `src/content/portfolio.ts` (profile/work/writing/activities/skills/contact).
-- To add an Activity image, place it under `public/assets/` and set `image: { src: "/assets/...", alt: "..." }` on that activity; the text is rendered below the image.
+- To add an Activity image, place it under `public/assets/` and set `image: { src: "/assets/...", alt: "..." }` on that activity; the text is rendered below the image. For two or more images use `images: [{ src, alt }, ...]` instead (side by side when featured, click to enlarge).
 - Add optional retro icons:
   - Put pixel-style icons under `public/assets/pixel/icons/`
   - Use `src/components/PixelIcon.tsx` in headings/links (decorative by default; reduced a11y noise)

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
+import { ActivityGallery } from "@/components/sections/ActivityGallery";
 import type { ActivityGroup, ActivityItem, ExternalLink } from "@/content/portfolio";
 
 const FILTERS = ["All", "Talks", "Community", "Achievements"] as const;
@@ -82,36 +83,42 @@ function CardLinks({ item }: { item: Output }) {
 function OutputCard({ item, featured, index }: { item: Output; featured: boolean; index: number }) {
   const style = { ["--stagger" as never]: `${Math.min(index, 8) * 60}ms` };
 
-  if (item.image) {
+  if (item.image || item.images?.length) {
     return (
       <li
-        className={`card card-hover animate-fade-up group flex flex-col overflow-hidden ${featured ? "sm:col-span-2 sm:row-span-2" : ""}`}
+        className={`card card-hover animate-fade-up group flex flex-col overflow-hidden ${featured ? `sm:col-span-2 ${item.images?.length ? "" : "sm:row-span-2"}` : ""}`}
         style={style}
       >
-        <div
-          className={`relative overflow-hidden ${featured ? "aspect-[16/9] sm:aspect-auto sm:min-h-[18rem] sm:flex-1" : "aspect-[16/9]"}`}
-        >
-          <Image
-            src={item.image.src}
-            alt={item.image.alt}
-            fill
-            sizes={
-              featured
-                ? "(min-width: 1024px) 66vw, 100vw"
-                : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            }
-            className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-            style={
-              item.image.objectPosition ? { objectPosition: item.image.objectPosition } : undefined
-            }
-            priority={featured}
-            loading={featured ? "eager" : undefined}
-          />
+        {item.images?.length ? (
+          <ActivityGallery images={item.images} featured={featured} />
+        ) : item.image ? (
           <div
-            aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0e1118] to-transparent"
-          />
-        </div>
+            className={`relative overflow-hidden ${featured ? "aspect-[16/9] sm:aspect-auto sm:min-h-[18rem] sm:flex-1" : "aspect-[16/9]"}`}
+          >
+            <Image
+              src={item.image.src}
+              alt={item.image.alt}
+              fill
+              sizes={
+                featured
+                  ? "(min-width: 1024px) 66vw, 100vw"
+                  : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              }
+              className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              style={
+                item.image.objectPosition
+                  ? { objectPosition: item.image.objectPosition }
+                  : undefined
+              }
+              priority={featured}
+              loading={featured ? "eager" : undefined}
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0e1118] to-transparent"
+            />
+          </div>
+        ) : null}
         <article className="flex flex-col p-5 sm:p-6">
           <CardMeta item={item} />
           <h3 className="type-title mt-3">{item.title}</h3>
@@ -174,7 +181,7 @@ export function ActivitiesOutputGrid({ groups }: { groups: ActivityGroup[] }) {
               key={`${item.category}:${item.year}:${item.title}`}
               item={item}
               index={i}
-              featured={i === 0 && Boolean(item.image)}
+              featured={i === 0 && Boolean(item.image || item.images?.length)}
             />
           ))}
         </ul>

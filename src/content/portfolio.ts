@@ -83,6 +83,17 @@ export type WritingItem = ExternalLink & {
 };
 export type Writing = SectionContent & { items: WritingItem[] };
 
+export type ActivityImage = {
+  src: string;
+  alt: string;
+  /**
+   * Optional CSS `object-position` for the cropped thumbnail (e.g. "top",
+   * "center 20%"). Defaults to center; use it to keep the focal point of a
+   * portrait/off-center photo in view within the 16:9 card.
+   */
+  objectPosition?: string;
+};
+
 export type ActivityItem = {
   /** Display label for the period (e.g. "2026", "2019-2025"). */
   year: string;
@@ -98,16 +109,12 @@ export type ActivityItem = {
    * Optional local visual displayed above the activity text.
    * Store files under `public/assets/` and reference them from `/assets/...`.
    */
-  image?: {
-    src: string;
-    alt: string;
-    /**
-     * Optional CSS `object-position` for the cropped thumbnail (e.g. "top",
-     * "center 20%"). Defaults to center; use it to keep the focal point of a
-     * portrait/off-center photo in view within the 16:9 card.
-     */
-    objectPosition?: string;
-  };
+  image?: ActivityImage;
+  /**
+   * Use instead of `image` for two or more visuals: shown uncropped, side by
+   * side when featured, and enlargeable in a lightbox.
+   */
+  images?: ActivityImage[];
   link?: ExternalLink;
   /** Optional slides/deck link shown alongside the primary link. */
   slides?: ExternalLink;
@@ -244,7 +251,7 @@ export const publicPortfolio: Portfolio = {
             anchorId: "project-global-application-kr-backend-development",
             title: "Global Application KRのBackend開発",
             summary:
-              "Global版Pairsとして日本版とは別で存在していた既存のApplicationをOne ApplicationとしてReplaseし、ReLaunchしました。自分の役割はその韓国展開におけるBack-end開発の主担当です。One Appとして初めてのグローバル展開ということもあり、携わる領域は多岐に渡りました。Back-endの開発だけでなく、時にはBack-endと繋ぎ込みを行うFront-endやインフラ側など担当する内容も幅広く、同時に早く対処することが必要でした。プロジェクトメンバー以外の人にもサポートをもらいながら、認証をはじめとしたサブシステムの開発も行いました。無事韓国版のReLaunchを成功させ、MVPを受賞しました。",
+              "Global版Pairsとして日本版とは別で存在していた既存のApplicationをOne ApplicationとしてReplaseし、ReLaunchしました。自分の役割はその韓国展開におけるBack-end開発の主担当です。One Appとして初めてのグローバル展開ということもあり、携わる領域は多岐に渡りました。Back-endの開発だけでなく、時にはBack-endと繋ぎ込みを行うFront-endやインフラ側など担当する内容も幅広く、同時に早く対処することが必要でした。プロジェクトメンバー以外の人にもサポートをもらいながら、認証をはじめとしたサブシステムの開発も行いました。無事韓国版のReLaunchを成功させ、MVP(One Team No Limits Award)を受賞しました。",
             role: "developer",
             tech: ["Go", "AWS", "GCP", "Observability"],
             links: [
@@ -479,8 +486,26 @@ export const publicPortfolio: Portfolio = {
             },
           },
           {
+            year: "2026",
+            date: "2026-12",
+            title: "株式会社エウレカで2026年Q4の4半期MVP(Be the Driver Award)を受賞しました。",
+            context:
+              "カンファレンス登壇による社外への技術発信や、チームへの知見共有、採用への協力を評価いただきました。",
+            images: [
+              {
+                src: "/assets/activities/eureka-2026q4-award.png",
+                alt: "Be the Driver Award 2026 Q4 受賞バナー",
+              },
+              {
+                src: "/assets/activities/eureka-2026q4-award-comments.png",
+                alt: "Be the Driver Award 2026 Q4 推薦コメント",
+              },
+            ],
+          },
+          {
             year: "2025",
-            title: "株式会社エウレカでPairsの韓国展開を成功させ、4半期MVPを受賞しました。",
+            title:
+              "株式会社エウレカでPairsの韓国展開を成功させ、4半期MVP(One Team No Limits Award)を受賞しました。",
             image: {
               src: "/assets/activities/eureka-2025mvp.jpg",
               alt: "株式会社エウレカ 4半期MVP badge",

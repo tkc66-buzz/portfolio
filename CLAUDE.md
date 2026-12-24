@@ -30,6 +30,7 @@ Focused tips for Anthropic Claude Code / Workbench agents interacting with this 
 - `src/components/sections/WritingSection.tsx` – Writing/blog, book, and external-media links section.
 - `src/components/sections/ActivitiesSection.tsx` – Activities section shell (Talks/Community/Achievements).
 - `src/components/sections/ActivitiesOutputGrid.tsx` – Client-side category filters and bento card grid for Activities (newest image item featured large; descriptions clamped), ordered newest first (an optional `date` field, `YYYY-MM-DD`/`YYYY-MM`, gives month/day precision; otherwise a period uses its ending year); optional local Activity images render above text, otherwise cards are text-only. Each item can carry a primary `link` plus an optional `slides` link (e.g. Speaker Deck), both rendered in the card footer.
+- `src/components/sections/ActivityGallery.tsx` – Client gallery for activities with `images` (use instead of `image` for 2+ visuals): uncropped, first two side by side when featured on `sm+`, otherwise the first with a `1/N` badge; click opens a native `<dialog>` lightbox with ◀ ▶.
 - `src/app/icon.svg` – Primary browser tab icon (SVG). Keep `src/app/favicon.ico` as fallback.
 - `src/content/portfolio.ts` – Public content (committed in repo).
   - Skills use `years` (required) and can optionally include `firstUsedYear` / `lastUsedYear` (numeric years) to show recency; active skills omit the current calendar year from their range.
@@ -56,7 +57,7 @@ Focused tips for Anthropic Claude Code / Workbench agents interacting with this 
 
 ## Deployment Checklist for Claude
 
-1. Bump `package.json` version if the change is user-facing (current version: `1.4.1`).
+1. Bump `package.json` version if the change is user-facing (current version: `1.5.0`).
 2. Run `pnpm build` to catch Next.js warnings before pushing.
 3. Ensure docs (`README.md`, `AGENTS.md`, `CLAUDE.md`) mention new dependencies or workflows.
 4. Merge to `main` and push to trigger Vercel.
