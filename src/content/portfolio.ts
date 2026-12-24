@@ -311,7 +311,7 @@ export const publicPortfolio: Portfolio = {
     items: [
       {
         label: "Tech Blog",
-        context: "業務で得た知見をアウトプットしたものです。",
+        context: "Goやパフォーマンスチューニングの話を中心に、業務で得た知見を書いています。",
         href: "https://medium.com/@buzz_tkc",
       },
       {
