@@ -12,7 +12,7 @@ export async function WorkSection() {
       id={work.id}
       heading={work.heading}
       icon="/assets/pixel/icons/work.svg"
-      lead="キャリアの全体像をタイムラインで。バーを選ぶと、その会社でのプロジェクトが表示されます。"
+      lead="2018年に新卒で入社してから現在までの経歴を、本業（MAIN）と副業（SIDE）に分けてタイムラインにまとめました。バーを選ぶと、その会社での役割や使った技術、担当したプロジェクトが表示されます。守秘義務などへの配慮から、一部の社名や業務の詳細はぼかして記載しています。"
     >
       <WorkTimeline vm={vm} />
     </SectionShell>

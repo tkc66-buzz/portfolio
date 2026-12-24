@@ -202,7 +202,7 @@ export const publicPortfolio: Portfolio = {
             anchorId: "project-bank-business-app-development",
             title: "海外銀行業務アプリ開発",
             summary:
-              "みずほ銀行海外支店向けの業務アプリ開発に携わる。ちょうど内製化の流れもあり、Javaを用いた業務アプリケーションの開発、MySQLを用いたデータベース設計・運用、HTML/CSS/JavaScriptを用いたフロントエンド開発を担当。",
+              "大手銀行の海外支店向けの業務アプリ開発に携わる。ちょうど内製化の流れもあり、Javaを用いた業務アプリケーションの開発、MySQLを用いたデータベース設計・運用、HTML/CSS/JavaScriptを用いたフロントエンド開発を担当。",
             role: "developer",
             tech: ["Java", "MySQL", "HTML/CSS/JavaScript"],
           },
