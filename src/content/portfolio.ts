@@ -265,7 +265,7 @@ export const publicPortfolio: Portfolio = {
             anchorId: "project-global-application-tw-backend-development",
             title: "Global Application TWのBackend開発",
             summary:
-              "Global版Pairsとして日本版とは別で存在していた既存のApplicationをOne ApplicationとしてReplaseしました。韓国版と合わせて台湾版もOne Applicationに統合し、これにてOne Application統合Projectが完了し、日本市場向けと同じサービスレベルの新アプリを複数国に展開する下地を整えることができました。自分はBackendの開発をリードしつつ、終盤はTech Leadとしてチーム全体の開発をリードしました。",
+              "Global版Pairsとして日本版とは別で存在していた既存のApplicationをOne ApplicationとしてReplaseしました。韓国版と合わせて台湾版もOne Applicationに統合し、これにてOne Application統合Projectが完了し、日本市場向けと同じサービスレベルの新アプリを複数国に展開する下地を整えることができました。自分はBackendの開発をリードしつつ、終盤はTech Leadとしてチーム全体の開発をリードしました。この期間の貢献も評価され、2026年Q4の4半期MVP(Be the Driver Award)を受賞しました。",
             role: "developer",
             tech: ["Go", "AWS", "GCP", "Observability"],
             links: [
