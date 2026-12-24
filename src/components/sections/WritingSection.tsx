@@ -51,7 +51,7 @@ export async function WritingSection() {
       id={writing.id}
       heading={writing.heading}
       icon="/assets/pixel/icons/writing.svg"
-      lead="ブログ・技術書・外部メディアでのアウトプット。"
+      lead="業務で得た技術的な知見から、読んだ本や毎月の振り返りといった日常のことまで、2つのブログに書いています。Platform Engineeringをテーマに、Meetupメンバーとの技術書の共同執筆や、CodeZineでの入門連載も行いました。カードを選ぶと、それぞれのページが新しいタブで開きます。"
     >
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {writing.items.map((item, i) => (
