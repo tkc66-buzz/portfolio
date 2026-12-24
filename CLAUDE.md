@@ -57,7 +57,7 @@ Focused tips for Anthropic Claude Code / Workbench agents interacting with this 
 
 ## Deployment Checklist for Claude
 
-1. Bump `package.json` version if the change is user-facing (current version: `1.5.0`).
+1. Bump `package.json` version if the change is user-facing (current version: `1.5.1`).
 2. Run `pnpm build` to catch Next.js warnings before pushing.
 3. Ensure docs (`README.md`, `AGENTS.md`, `CLAUDE.md`) mention new dependencies or workflows.
 4. Merge to `main` and push to trigger Vercel.
@@ -99,12 +99,13 @@ TypeScript 7 is the Go-based rewrite. Key differences from TS5:
 - Next.js build uses `@typescript/native-preview` (Go compiler) detected automatically; JS-API-based build-time type checking is skipped
 - Type checking: run `pnpm typecheck` (`tsc --noEmit` via `typescript/lib/tsc.js`)
 - ESLint: `@next/eslint-plugin-next` + `eslint-plugin-react*` + `@babel/eslint-parser` (no typescript-eslint)
+- Keep ESLint on 9.x: `eslint-plugin-react` 7.37.5 crashes on ESLint 10 (`getFilename is not a function`); `import` / `jsx-a11y` do not declare support either. `pnpm update --latest` bumps it, so re-pin with `pnpm add -D eslint@^9`.
 
 ## Active Technologies
 
-- TypeScript 7.0.2 + Next.js 16.3.6 (Turbopack), React 19.2.1, Tailwind CSS 4.3.2, NES.css 2.3.0
+- TypeScript 7.1.2 + Next.js 16.5.3 (Turbopack), React 19.3.1, Tailwind CSS 4.3.5, NES.css 2.3.0
 - `@typescript/native-preview` (Go-based TS compiler, for Next.js build detection)
-- three.js 0.187 (hero scene only, lazy-loaded)
+- three.js 0.188 (hero scene only, lazy-loaded)
 - `@babel/eslint-parser` + `@babel/preset-typescript` + `@babel/preset-react` (replaces typescript-eslint)
 - `@tailwindcss/postcss` v4 (replaces `tailwindcss` PostCSS plugin)
 - Static file (`src/content/portfolio.ts`) — no database
