@@ -33,7 +33,7 @@ export async function SkillsSection() {
       id={skills.id}
       heading={skills.heading}
       icon="/assets/pixel/icons/skills.svg"
-      lead="実務で触った経験年数ベースのステータス。"
+      lead="実務で使ってきた技術を、バックエンド、インフラ、データ / 機械学習、フロントエンドの分野ごとに並べました。数字とメーターは習熟度ではなく、実務で使った年数です。「2022–」は今も日常的に使っている技術、「2019–2022」のような期間は主に使っていた時期を表しています。"
     >
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
         {tiles.map(({ category, skill }, i) => (
