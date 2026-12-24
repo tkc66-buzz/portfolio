@@ -185,7 +185,7 @@ export const publicPortfolio: Portfolio = {
   profile: {
     id: "profile",
     heading: "Profile",
-    body: "Machine Learning Engineer、Data Scientist、Infrastructure Engineer、Platform Engineer などの職種を経験してきました。現在は株式会社エウレカのProduct Engineerとして、Goでのバックエンド開発を軸に、部署をまたいでデータ分析やMLOpsの開発も担当しています。得意分野は低レイヤーの技術とパフォーマンスチューニングです。",
+    body: "Machine Learning Engineer、Data Scientist、Infrastructure Engineer、Platform Engineer などの職種を経験してきました。現在は株式会社エウレカのProduct Engineerとして、Goでのバックエンド開発を軸に、部署をまたいでデータ分析やMLOpsの開発も担当しています。好きな分野は低レイヤーの技術とパフォーマンスチューニングです。",
   },
   work: {
     id: "work",
