@@ -94,9 +94,6 @@ export function ScrollHud() {
   }
 
   useEffect(() => {
-    computeOffsets();
-    update();
-
     const onScroll = () => {
       if (rafRef.current != null) return;
       rafRef.current = window.requestAnimationFrame(() => {
@@ -109,6 +106,8 @@ export function ScrollHud() {
       computeOffsets();
       onScroll();
     };
+
+    onResize(); // initial measure + first update on the next frame
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
