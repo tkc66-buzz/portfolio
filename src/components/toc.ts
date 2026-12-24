@@ -1,4 +1,5 @@
-export type TocItemId = "profile" | "work" | "writing" | "activities" | "skills" | "contact";
+export type TocItemId =
+  "profile" | "work" | "writing" | "activities" | "skills" | "races" | "contact";
 
 export type TocItem = {
   id: TocItemId;
@@ -10,6 +11,7 @@ export const TOC_ITEMS: TocItem[] = [
   { id: "writing", label: "Writing" },
   { id: "activities", label: "Activities" },
   { id: "skills", label: "Skills" },
+  { id: "races", label: "Races" },
   { id: "contact", label: "Contact" },
 ];
 

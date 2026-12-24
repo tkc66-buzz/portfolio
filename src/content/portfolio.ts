@@ -132,6 +132,25 @@ export type ActivityGroup = {
 };
 
 export type Activities = SectionContent & { groups: ActivityGroup[] };
+/** Leg times (`H:MM:SS` / `MM:SS`). Transitions are only part of the total `time`. */
+export type RaceSplits = { swim: string; bike: string; run: string };
+
+export type Race = {
+  /** Race day (`YYYY-MM-DD`), not the day the report was published. */
+  date: string;
+  title: string;
+  sport: "Triathlon" | "Marathon";
+  /** Personal bests are grouped by `sport` + `distance`, so keep labels consistent. */
+  distance: string;
+  /** Official finish time (`H:MM:SS`). Omit when there is none (e.g. a shortened race). */
+  time?: string;
+  splits?: RaceSplits;
+  summary: string;
+  image: ActivityImage;
+  link?: ExternalLink;
+};
+
+export type Races = SectionContent & { items: Race[] };
 export type Contact = SectionContent & { blurb: string; links: ExternalLink[] };
 
 export type Portfolio = {
@@ -140,6 +159,7 @@ export type Portfolio = {
   writing: Writing;
   activities: Activities;
   skills: Skills;
+  races: Races;
   contact: Contact;
 };
 
@@ -549,6 +569,83 @@ export const publicPortfolio: Portfolio = {
       },
     ],
   },
+  races: {
+    id: "races",
+    heading: "Races",
+    items: [
+      {
+        date: "2026-10-11",
+        title: "千葉シティトライアスロン",
+        sport: "Triathlon",
+        distance: "スタンダード",
+        time: "3:27:14",
+        splits: { swim: "52:01", bike: "1:38:30", run: "45:17" },
+        summary:
+          "初めてのスタンダードディスタンスを完走しました。バイクを1周多く走ってしまいましたが、最後のランで追い上げました。",
+        image: {
+          src: "/assets/races/chiba-city-triathlon-2026.jpeg",
+          alt: "千葉シティトライアスロンのフィニッシュゲート前で完走メダルをかけた写真",
+        },
+        link: { label: "参加レポート", href: "https://sizu.me/buzz/posts/5s3e9v4vsaek" },
+      },
+      {
+        date: "2026-09-20",
+        title: "大井東京夏マラソン",
+        sport: "Marathon",
+        distance: "フル",
+        time: "4:22:54",
+        summary:
+          "初めてのフルマラソンで、雨の中を完走しました。年代別2位でしたが、目標のサブ4には届かなかったので再挑戦します。",
+        image: {
+          src: "/assets/races/oi-tokyo-summer-marathon-2026.jpeg",
+          alt: "大井東京夏マラソンで競技場を走っている写真",
+        },
+        link: { label: "参加レポート", href: "https://sizu.me/buzz/posts/uk1oza1w7oma" },
+      },
+      {
+        date: "2026-06-21",
+        title: "木更津トライアスロン",
+        sport: "Triathlon",
+        distance: "ランのみ 7km",
+        summary: "大雨でスイムとバイクが中止になり、7kmのランだけの開催になりました。",
+        image: {
+          src: "/assets/races/kisarazu-triathlon-2026.jpeg",
+          alt: "木更津トライアスロンの看板の前で完走タオルを広げた写真",
+        },
+        link: { label: "参加レポート", href: "https://sizu.me/buzz/posts/f8s6xwuu3tek" },
+      },
+      {
+        date: "2026-04-25",
+        title: "府中多摩川風の道マラソン",
+        sport: "Marathon",
+        distance: "ハーフ",
+        time: "1:58:55",
+        summary:
+          "初めてのハーフマラソンです。後半は足が動かなくなりましたが、2時間を切って完走しました。",
+        image: {
+          src: "/assets/races/fuchu-half-marathon-2026.jpeg",
+          alt: "府中多摩川風の道マラソンで川沿いを走っている写真",
+          objectPosition: "center 48%",
+        },
+        link: { label: "参加レポート", href: "https://sizu.me/buzz/posts/4s78933hueto" },
+      },
+      {
+        date: "2025-09-28",
+        title: "横浜八景島トライアスロンフェスティバル",
+        sport: "Triathlon",
+        distance: "スプリント",
+        time: "1:30:36",
+        splits: { swim: "12:32", bike: "43:19", run: "27:42" },
+        summary:
+          "初めてのトライアスロンです。25mも満足に泳げないところから練習し、スイム500mのS500部門を完走しました。",
+        image: {
+          src: "/assets/races/yokohama-hakkeijima-triathlon-2025.jpeg",
+          alt: "横浜八景島トライアスロンフェスティバルでフィニッシュテープを切る瞬間の写真",
+        },
+        link: { label: "参加レポート", href: "https://sizu.me/buzz/posts/ez91sk4if8u4" },
+      },
+    ],
+  },
   contact: {
     id: "contact",
     heading: "Contact",
@@ -588,4 +685,5 @@ export const work = normalizedPublicPortfolio.work;
 export const writing = normalizedPublicPortfolio.writing;
 export const activities = normalizedPublicPortfolio.activities;
 export const skills = normalizedPublicPortfolio.skills;
+export const races = normalizedPublicPortfolio.races;
 export const contact = normalizedPublicPortfolio.contact;

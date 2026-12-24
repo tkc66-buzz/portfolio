@@ -4,6 +4,7 @@ import { MobileMenu } from "@/components/MobileMenu";
 import { RevealObserver } from "@/components/RevealObserver";
 import { ActivitiesSection } from "@/components/sections/ActivitiesSection";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { RacesSection } from "@/components/sections/RacesSection";
 import { WorkSection } from "@/components/sections/WorkSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
 import { WritingSection } from "@/components/sections/WritingSection";
@@ -21,6 +22,7 @@ export default function Home() {
         <WritingSection />
         <ActivitiesSection />
         <SkillsSection />
+        <RacesSection />
         <ContactSection />
       </main>
       <RevealObserver />
