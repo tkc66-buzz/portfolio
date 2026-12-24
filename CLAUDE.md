@@ -22,7 +22,7 @@ Focused tips for Anthropic Claude Code / Workbench agents interacting with this 
 - `src/components/Hero.tsx` – Full-screen hero (server): big avatar (left column on `lg+`, `min(46vw,40rem,100svh-12rem)`; stacked below `lg`) + name, "a.k.a. BUZZ", role, `profile.body` (kept short by the user, 1–2 sentences), socials, SCROLL ▼ cue. No START button (removed on request; the user only wants it to be obvious that the page scrolls). Keep it simple and icon-first (the user wants the dot avatar large and little empty space). Content is never gated.
 - `src/components/HeroAvatar.tsx` – The resting state is the crisp original `profile.png` in a gold frame (the user found the voxel-only avatar too blurry — the art isn't on an exact pixel grid). three.js (lazy) plays a voxel intro on load and on click (drop-in + bounce, unlit `MeshBasicMaterial`), then cross-fades back to the image and stops the loop. Pointer tilt is CSS 3D on the wrapper (`.hero-avatar`). `html.reveal-ready .hero-avatar img` starts hidden so the image doesn't flash before the intro. Reduced motion / no WebGL = image only.
 - `src/components/RevealObserver.tsx` – One IntersectionObserver for every `[data-reveal]` (stagger via `--reveal-delay`); CSS hides only under `html.reveal-ready` (set in `layout.tsx`; class name in `src/components/reveal.ts`). Don't put `data-reveal` on elements that mount later (it only scans on mount) — use `.animate-fade-up` instead.
-- `src/components/sections/SectionShell.tsx` – Shared section band (pixel heading with icon + lead, `max-w-7xl`; no "01 / STAGE" style numbering — removed on request).
+- `src/components/sections/SectionShell.tsx` – Shared section band (pixel heading with icon + lead, `max-w-7xl`; no "01 / STAGE" style numbering — removed on request). `lead` flows as one paragraph at full width (no forced line breaks — removed on request); `.font-body` uses `word-break: auto-phrase` so Japanese wraps between phrases.
 - `src/components/sections/SkillLevelBar.tsx` – Client skill "level" tile: years count up + segmented meter fills on scroll-into-view (reduced-motion aware).
 - `src/components/sections/*` – Semantic sections; each owns a stable `id` for `#hash` navigation.
 - `src/components/sections/WorkSection.tsx` – Work section (server) → `WorkTimeline.tsx` (client gantt: MAIN/SIDE lanes; the selected bar gets a sliding caret pointing at a color-matched callout panel with ◀ ▶ prev/next, ABOUT / TECH STACK / numbered PROJECTS. Project `links?: ExternalLink[]` render as link buttons under each project; never paste URLs into `summary` (it is plain text). The old mobile pills were dropped — prev/next covers small screens).
@@ -57,7 +57,7 @@ Focused tips for Anthropic Claude Code / Workbench agents interacting with this 
 
 ## Deployment Checklist for Claude
 
-1. Bump `package.json` version if the change is user-facing (current version: `1.5.7`).
+1. Bump `package.json` version if the change is user-facing (current version: `1.5.8`).
 2. Run `pnpm build` to catch Next.js warnings before pushing.
 3. Ensure docs (`README.md`, `AGENTS.md`, `CLAUDE.md`) mention new dependencies or workflows.
 4. Merge to `main` and push to trigger Vercel.

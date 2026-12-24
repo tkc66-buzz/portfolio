@@ -37,7 +37,7 @@ export function SectionShell({
             {icon ? <PixelIcon src={icon} decorative size="xl" /> : null}
             {heading}
           </h2>
-          {lead ? <p className="font-body type-lead text-fami-ivory/70 max-w-3xl">{lead}</p> : null}
+          {lead ? <p className="font-body type-lead text-fami-ivory/70">{lead}</p> : null}
         </header>
         {children}
       </div>
