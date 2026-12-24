@@ -132,6 +132,9 @@ body::before {
 /* Readable copy (descriptions/paragraphs) stays on Noto Sans JP. */
 .font-body {
   font-family: var(--font-noto), system-ui, sans-serif;
+  line-break: strict;
+  /* Break Japanese between phrases, not mid-word (unsupported browsers ignore it). */
+  word-break: auto-phrase;
 }
 
 /* Keep NES.css primary controls aligned with the Activity retro-blue accent. */
