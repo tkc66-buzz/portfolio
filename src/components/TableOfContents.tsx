@@ -14,6 +14,8 @@ function tocIconSrc(id: (typeof TOC_ITEMS)[number]["id"]) {
       return "/assets/pixel/icons/activities.svg";
     case "skills":
       return "/assets/pixel/icons/skills.svg";
+    case "races":
+      return "/assets/pixel/icons/races.svg";
     case "contact":
       return "/assets/pixel/icons/contact.svg";
   }
@@ -28,7 +30,7 @@ export function TableOfContents() {
       tabIndex={-1}
       className="topnav fixed inset-x-0 top-0 z-50 hidden bg-[#0b0d12]/80 backdrop-blur-md sm:flex"
     >
-      <div className="mx-auto flex w-full max-w-7xl items-center gap-8 px-5 py-4 sm:px-8">
+      <div className="mx-auto flex w-full max-w-7xl items-center gap-4 px-5 py-4 sm:px-8 md:gap-8">
         <a
           href="#profile"
           data-toc-id="profile"
@@ -36,10 +38,11 @@ export function TableOfContents() {
           aria-label="Profile"
         >
           <PixelIcon src="/assets/pixel/icons/profile.svg" decorative size="lg" />
-          BUZZ
+          {/* Icon only below md: the section labels need the width. */}
+          <span className="hidden md:inline">BUZZ</span>
         </a>
 
-        <ul className="!mb-0 ml-auto flex items-center gap-4 lg:gap-7">
+        <ul className="!mb-0 ml-auto flex items-center gap-2 md:gap-4 lg:gap-7">
           {TOC_ITEMS.map((item) => (
             <li key={item.id}>
               <a

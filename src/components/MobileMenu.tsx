@@ -31,6 +31,8 @@ function tocIconSrc(id: TocItemId) {
       return "/assets/pixel/icons/activities.svg";
     case "skills":
       return "/assets/pixel/icons/skills.svg";
+    case "races":
+      return "/assets/pixel/icons/races.svg";
     case "contact":
       return "/assets/pixel/icons/contact.svg";
   }
